@@ -25,10 +25,15 @@ const dbcreds = {
 };
 
 export function servlet(session) {
-  session.autoEnd = false;
-
-  const con = mysql.createConnection(dbcreds);
   const p = session.params;
+  const values = [p.uname, p.password];
+  if (!values.every(value => typeof value === "string" && value.trim() !== "")) {
+    session.response.statusCode = 400;
+    return "Required fields must be nonempty strings.";
+  }
+
+  session.autoEnd = false;
+  const con = mysql.createConnection(dbcreds);
 
   con.connect(function (err) {
     if (err) {

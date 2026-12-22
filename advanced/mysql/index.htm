@@ -244,6 +244,10 @@
         Achieve handles the HTTP request and parameters while the servlet uses <code>mysql2</code> to communicate with the database.
       </p>
 
+      <p>Both servlets use server-side prepared statements (<code>execute()</code>) to bind values separately from SQL text. Use prepared statements for SQL containing application-supplied values, and use mysql2 3.25.0 or later.</p>
+
+      <p>The credentials and plain-text password comparison are deliberately simple database-access demonstrations. Do not use this example as production authentication or share real credentials.</p>
+
       <div class="forms">
 
         <div class="formCard">
